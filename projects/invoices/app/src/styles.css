@@ -229,6 +229,7 @@ input, select, textarea { font: inherit; color: inherit; }
 .pos-search {
   position: relative;
   display: flex;
+  max-width: 660px;
   align-items: center;
   background: var(--paper);
   border: 1px solid var(--line-strong);
@@ -246,6 +247,18 @@ input, select, textarea { font: inherit; color: inherit; }
   min-width: 0;
 }
 .pos-search input:focus { outline: none; }
+.pos-search input::placeholder { color: #7a6d69; opacity: 1; font-size: 15px; }
+.enter-hint {
+  flex: none;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: 2px 7px;
+  background: #faf5ed;
+  white-space: nowrap;
+}
 .pos-search .clear {
   border: 0;
   background: transparent;
@@ -591,6 +604,7 @@ input, select, textarea { font: inherit; color: inherit; }
   .user-text { display: none; }
   .app-main { padding: 14px; padding-bottom: 124px; }
   .pos { grid-template-columns: minmax(0, 1fr); }
+  .pos-search { max-width: none; }
   .cart {
     position: fixed;
     inset-inline: 0;

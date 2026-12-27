@@ -130,6 +130,7 @@ export default function POS({ items, onCreate, notify }) {
           {query ? (
             <button type="button" className="clear" onClick={() => setQuery("")} aria-label="مسح البحث">×</button>
           ) : null}
+          <span className="enter-hint" aria-hidden="true">Enter ⏎</span>
         </div>
 
         <div className="chips" role="tablist" aria-label="الفئات">
