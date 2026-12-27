@@ -708,6 +708,7 @@ input, select, textarea { font: inherit; color: inherit; }
   .app-main { padding: 12px; padding-bottom: 124px; }
   .page-head h1 { font-size: 19px; }
   .grid-2 { grid-template-columns: minmax(0, 1fr); }
+  .enter-hint { display: none; }
   .receipt-actions { flex-wrap: wrap; }
   .receipt-actions .btn { flex: 1; }
 }
