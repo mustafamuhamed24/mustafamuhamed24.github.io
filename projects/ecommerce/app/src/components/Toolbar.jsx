@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { categories } from "../data/products.js";
 
 const sorts = [
@@ -8,46 +9,49 @@ const sorts = [
   { value: "name", label: "Name: A to Z" }
 ];
 
+const ratings = [
+  { value: 0, label: "Any rating" },
+  { value: 4, label: "4 stars and up" },
+  { value: 4.5, label: "4.5 stars and up" }
+];
+
 export default function Toolbar({
-  query,
-  onQuery,
   category,
   onCategory,
   sort,
   onSort,
-  resultCount
+  resultCount,
+  priceMin,
+  priceMax,
+  bounds,
+  onPriceMin,
+  onPriceMax,
+  minRating,
+  onMinRating,
+  inStockOnly,
+  onInStockOnly,
+  onReset,
+  activeFilters
 }) {
+  const [open, setOpen] = useState(false);
+
   return (
     <div className="toolbar">
-      <div className="filters">
+      <div className="filters-bar">
         <div className="chips" role="group" aria-label="Filter by category">
           {categories.map((name) => (
-            <button
-              key={name}
-              type="button"
-              className="chip"
-              aria-pressed={category === name}
-              onClick={() => onCategory(name)}
-            >
+            <button key={name} type="button" className="chip" aria-pressed={category === name} onClick={() => onCategory(name)}>
               {name}
             </button>
           ))}
         </div>
 
-        <div className="controls">
-          <div className="search">
-            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
-              <circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" strokeWidth="1.8" />
-              <path d="M16 16l4.5 4.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-            </svg>
-            <input
-              type="search"
-              value={query}
-              onChange={(event) => onQuery(event.target.value)}
-              placeholder="Search products"
-              aria-label="Search products"
-            />
-          </div>
+        <div className="filter-actions">
+          <button type="button" className="filter-toggle" aria-expanded={open} onClick={() => setOpen((value) => !value)}>
+            Filters
+            {activeFilters > 0 ? <span className="dot" aria-hidden="true" /> : null}
+            {activeFilters > 0 ? ` ${activeFilters}` : ""}
+          </button>
 
           <label className="sort">
             <span>Sort</span>
@@ -62,11 +66,83 @@ export default function Toolbar({
         </div>
       </div>
 
-      <p className="result-count" aria-live="polite">
-        {resultCount === 0
-          ? "No products match"
-          : `${resultCount} ${resultCount === 1 ? "product" : "products"}`}
-      </p>
+      {open ? (
+        <div className="filter-panel">
+          <div className="filter-group">
+            <h4>Price</h4>
+            <div className="price-range">
+              <div className="row">
+                <input
+                  type="number"
+                  min={bounds[0]}
+                  max={bounds[1]}
+                  value={priceMin}
+                  onChange={(event) => onPriceMin(event.target.value)}
+                  aria-label="Minimum price"
+                />
+                <span>—</span>
+                <input
+                  type="number"
+                  min={bounds[0]}
+                  max={bounds[1]}
+                  value={priceMax}
+                  onChange={(event) => onPriceMax(event.target.value)}
+                  aria-label="Maximum price"
+                />
+              </div>
+              <input
+                type="range"
+                min={bounds[0]}
+                max={bounds[1]}
+                step={50}
+                value={priceMax === "" ? bounds[1] : priceMax}
+                onChange={(event) => onPriceMax(event.target.value)}
+                aria-label="Maximum price slider"
+              />
+            </div>
+          </div>
+
+          <div className="filter-group">
+            <h4>Rating</h4>
+            <div className="rating-options">
+              {ratings.map((option) => (
+                <label className="check" key={option.value}>
+                  <input
+                    type="radio"
+                    name="rating"
+                    checked={minRating === option.value}
+                    onChange={() => onMinRating(option.value)}
+                  />
+                  {option.label}
+                </label>
+              ))}
+            </div>
+          </div>
+
+          <div className="filter-group">
+            <h4>Availability</h4>
+            <div className="stock-options">
+              <label className="check">
+                <input type="checkbox" checked={inStockOnly} onChange={(event) => onInStockOnly(event.target.checked)} />
+                In stock only
+              </label>
+            </div>
+          </div>
+
+          <div className="filter-foot">
+            <span className="result-count" aria-live="polite">
+              <strong>{resultCount}</strong> {resultCount === 1 ? "product" : "products"}
+            </span>
+            <button type="button" className="btn btn-ghost btn-sm" onClick={onReset}>
+              Clear filters
+            </button>
+          </div>
+        </div>
+      ) : (
+        <p className="result-count" aria-live="polite">
+          <strong>{resultCount}</strong> {resultCount === 1 ? "product" : "products"}
+        </p>
+      )}
     </div>
   );
 }

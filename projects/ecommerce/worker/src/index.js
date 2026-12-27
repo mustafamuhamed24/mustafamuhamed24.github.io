@@ -314,6 +314,35 @@ function validateOrder(body) {
   };
 }
 
+const ORDER_STATUSES = ["received", "packing", "shipped", "delivered"];
+
+async function resolveCoupon(env, code) {
+  if (typeof code !== "string" || code.trim() === "") return null;
+  const row = await env.DB.prepare("SELECT code, percent FROM coupons WHERE UPPER(code) = ? AND active = 1")
+    .bind(code.trim().toUpperCase())
+    .first();
+  return row || null;
+}
+
+function rowToOrder(row) {
+  return {
+    id: row.id,
+    number: row.number,
+    status: row.status,
+    createdAt: row.created_at,
+    payment: row.payment,
+    subtotal: row.subtotal,
+    discount: row.discount || 0,
+    coupon: row.coupon || null,
+    shipping: row.shipping,
+    total: row.total,
+    itemCount: row.item_count,
+    items: JSON.parse(row.items_json),
+    customer: JSON.parse(row.customer_json),
+    currency: "EGP"
+  };
+}
+
 async function handleCreateOrder(request, env, origin, user) {
   let body;
   try {
@@ -336,8 +365,10 @@ async function handleCreateOrder(request, env, origin, user) {
   }));
 
   const subtotal = items.reduce((sum, item) => sum + item.lineTotal, 0);
+  const coupon = await resolveCoupon(env, body && body.coupon);
+  const discount = coupon ? Math.round((subtotal * coupon.percent) / 100) : 0;
   const shipping = subtotal >= FREE_SHIPPING_FROM ? 0 : SHIPPING_FEE;
-  const total = subtotal + shipping;
+  const total = Math.max(0, subtotal - discount) + shipping;
   const itemCount = items.reduce((sum, item) => sum + item.qty, 0);
   const createdAt = new Date().toISOString();
 
@@ -350,6 +381,8 @@ async function handleCreateOrder(request, env, origin, user) {
     items,
     itemCount,
     subtotal,
+    discount,
+    coupon: coupon ? coupon.code : null,
     shipping,
     total,
     payment: checked.payment,
@@ -367,8 +400,8 @@ async function handleCreateOrder(request, env, origin, user) {
   };
 
   await env.DB.prepare(
-    `INSERT INTO orders (id, number, user_id, created_at, status, payment, subtotal, shipping, total, item_count, items_json, customer_json)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+    `INSERT INTO orders (id, number, user_id, created_at, status, payment, subtotal, discount, coupon, shipping, total, item_count, items_json, customer_json)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
   )
     .bind(
       order.id,
@@ -378,6 +411,8 @@ async function handleCreateOrder(request, env, origin, user) {
       order.status,
       order.payment,
       order.subtotal,
+      order.discount,
+      order.coupon,
       order.shipping,
       order.total,
       order.itemCount,
@@ -396,22 +431,136 @@ async function handleListOrders(env, origin, user) {
     .bind(user.id)
     .all();
 
-  const orders = (results || []).map((row) => ({
-    id: row.id,
-    number: row.number,
-    status: row.status,
-    createdAt: row.created_at,
-    payment: row.payment,
-    subtotal: row.subtotal,
-    shipping: row.shipping,
-    total: row.total,
-    itemCount: row.item_count,
-    items: JSON.parse(row.items_json),
-    customer: JSON.parse(row.customer_json),
-    currency: "EGP"
-  }));
+  const orders = (results || []).map(rowToOrder);
 
   return json({ count: orders.length, orders }, { origin });
+}
+
+/* ------------------------------- reviews ------------------------------- */
+
+async function handleListReviews(env, origin, productId) {
+  const { results } = await env.DB.prepare(
+    "SELECT id, name, rating, body, created_at FROM reviews WHERE product_id = ? ORDER BY created_at DESC LIMIT 30"
+  )
+    .bind(productId)
+    .all();
+
+  const rows = results || [];
+  const average = rows.length
+    ? Math.round((rows.reduce((sum, row) => sum + row.rating, 0) / rows.length) * 10) / 10
+    : 0;
+
+  return json(
+    {
+      count: rows.length,
+      average,
+      reviews: rows.map((row) => ({
+        id: row.id,
+        name: row.name,
+        rating: row.rating,
+        body: row.body,
+        createdAt: row.created_at
+      }))
+    },
+    { origin }
+  );
+}
+
+async function handleCreateReview(request, env, origin, user, productId) {
+  const product = products.find((item) => item.id === productId);
+  if (!product) return fail(404, "not_found", "No product with that id.", origin);
+
+  let body;
+  try {
+    body = await request.json();
+  } catch {
+    return fail(400, "bad_json", "The request body must be JSON.", origin);
+  }
+
+  const rating = Number(body.rating);
+  const text = typeof body.body === "string" ? body.body.trim() : "";
+  const fields = {};
+
+  if (!Number.isInteger(rating) || rating < 1 || rating > 5) fields.rating = "Choose a rating from 1 to 5.";
+  if (text.length < 4) fields.body = "Write a few words about the product.";
+  if (text.length > 600) fields.body = "Keep the review under 600 characters.";
+
+  if (Object.keys(fields).length > 0) {
+    return fail(422, "validation_failed", "Some details need fixing.", origin, { fields });
+  }
+
+  const review = {
+    id: crypto.randomUUID(),
+    name: user.name,
+    rating,
+    body: text,
+    createdAt: new Date().toISOString()
+  };
+
+  await env.DB.prepare(
+    "INSERT INTO reviews (id, product_id, user_id, name, rating, body, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)"
+  )
+    .bind(review.id, productId, user.id, review.name, review.rating, review.body, review.createdAt)
+    .run();
+
+  return json({ review }, { status: 201, origin });
+}
+
+/* ------------------------------- coupons ------------------------------- */
+
+async function handleValidateCoupon(request, env, origin) {
+  let body;
+  try {
+    body = await request.json();
+  } catch {
+    return fail(400, "bad_json", "The request body must be JSON.", origin);
+  }
+
+  const code = typeof body.code === "string" ? body.code.trim() : "";
+  if (code === "") {
+    return json({ valid: false, message: "Enter a code." }, { origin });
+  }
+
+  const row = await resolveCoupon(env, code);
+  if (!row) {
+    return json({ valid: false, message: "That code is not valid." }, { origin });
+  }
+
+  return json({ valid: true, code: row.code, percent: row.percent }, { origin });
+}
+
+/* ------------------------------ order detail --------------------------- */
+
+async function handleGetOrder(env, origin, user, id) {
+  const row = await env.DB.prepare("SELECT * FROM orders WHERE id = ? AND user_id = ?").bind(id, user.id).first();
+  if (!row) return fail(404, "not_found", "No order with that id.", origin);
+  return json({ order: rowToOrder(row) }, { origin });
+}
+
+async function handleUpdateStatus(request, env, origin, user, id) {
+  let body;
+  try {
+    body = await request.json();
+  } catch {
+    return fail(400, "bad_json", "The request body must be JSON.", origin);
+  }
+
+  const row = await env.DB.prepare("SELECT * FROM orders WHERE id = ? AND user_id = ?").bind(id, user.id).first();
+  if (!row) return fail(404, "not_found", "No order with that id.", origin);
+
+  const status = typeof body.status === "string" ? body.status : "";
+  const current = ORDER_STATUSES.indexOf(row.status);
+  const next = ORDER_STATUSES.indexOf(status);
+
+  if (next === -1) {
+    return fail(422, "validation_failed", "Unknown order status.", origin, { fields: { status: "Unknown status." } });
+  }
+  if (next !== current + 1) {
+    return fail(409, "bad_transition", "An order moves one step at a time.", origin);
+  }
+
+  await env.DB.prepare("UPDATE orders SET status = ? WHERE id = ?").bind(status, row.id).run();
+  return json({ order: rowToOrder({ ...row, status }) }, { origin });
 }
 
 /* -------------------------------- router ------------------------------- */
@@ -479,6 +628,34 @@ export default {
           await env.DB.prepare("DELETE FROM sessions WHERE token = ?").bind(session.token).run();
         }
         return json({ ok: true }, { origin });
+      }
+
+      const reviewMatch = path.match(/^\/api\/products\/([A-Za-z0-9_-]+)\/reviews$/);
+      if (reviewMatch) {
+        if (method === "GET") return await handleListReviews(env, origin, reviewMatch[1]);
+        if (method === "POST") {
+          const session = await currentSession(request, env);
+          if (!session) return fail(401, "not_signed_in", "Sign in to write a review.", origin);
+          return await handleCreateReview(request, env, origin, session.user, reviewMatch[1]);
+        }
+      }
+
+      if (path === "/api/coupons/validate" && method === "POST") {
+        return await handleValidateCoupon(request, env, origin);
+      }
+
+      const statusMatch = path.match(/^\/api\/orders\/([A-Za-z0-9-]+)\/status$/);
+      if (statusMatch && method === "POST") {
+        const session = await currentSession(request, env);
+        if (!session) return fail(401, "not_signed_in", "Sign in first.", origin);
+        return await handleUpdateStatus(request, env, origin, session.user, statusMatch[1]);
+      }
+
+      const orderMatch = path.match(/^\/api\/orders\/([A-Za-z0-9-]+)$/);
+      if (orderMatch && method === "GET") {
+        const session = await currentSession(request, env);
+        if (!session) return fail(401, "not_signed_in", "Sign in first.", origin);
+        return await handleGetOrder(env, origin, session.user, orderMatch[1]);
       }
 
       if (path === "/api/orders" && method === "GET") {

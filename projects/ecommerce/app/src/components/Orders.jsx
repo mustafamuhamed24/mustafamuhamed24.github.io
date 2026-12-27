@@ -1,12 +1,8 @@
 import { money } from "../lib/format.js";
 
-const dateFormat = new Intl.DateTimeFormat("en-GB", {
-  day: "numeric",
-  month: "short",
-  year: "numeric"
-});
+const dateFormat = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric" });
 
-export default function Orders({ orders, loading, error, onRetry, onStore }) {
+export default function Orders({ orders, loading, error, onRetry, onStore, onOpenOrder }) {
   return (
     <section className="orders">
       <button type="button" className="back" onClick={onStore}>
@@ -16,7 +12,13 @@ export default function Orders({ orders, loading, error, onRetry, onStore }) {
       <h2>My orders</h2>
       <p className="lede">Orders placed with this account, newest first. They are stored by the API in D1.</p>
 
-      {loading ? <p className="loading">Loading your orders…</p> : null}
+      {loading ? (
+        <div className="grid" aria-hidden="true">
+          {Array.from({ length: 3 }).map((_, index) => (
+            <div className="skeleton" style={{ height: 150 }} key={index} />
+          ))}
+        </div>
+      ) : null}
 
       {error && !loading ? (
         <div className="empty">
@@ -50,7 +52,9 @@ export default function Orders({ orders, loading, error, onRetry, onStore }) {
                     {order.itemCount === 1 ? "item" : "items"}
                   </p>
                 </div>
-                <span className="status-pill">{order.status}</span>
+                <span className="status-pill" data-status={order.status}>
+                  {order.status}
+                </span>
               </div>
 
               <ul className="order-items">
@@ -67,6 +71,12 @@ export default function Orders({ orders, loading, error, onRetry, onStore }) {
               <div className="order-total">
                 <span>{order.payment === "cod" ? "Cash on delivery" : "Card (demo)"}</span>
                 <strong>{money(order.total)}</strong>
+              </div>
+
+              <div className="order-actions">
+                <button type="button" className="btn btn-ghost btn-sm" onClick={() => onOpenOrder(order)}>
+                  View order
+                </button>
               </div>
             </li>
           ))}

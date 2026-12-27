@@ -119,3 +119,44 @@ export async function fetchOrders() {
   const data = await request("/api/orders");
   return Array.isArray(data.orders) ? data.orders : [];
 }
+
+/* reviews */
+
+export async function fetchReviews(productId) {
+  const data = await request(`/api/products/${encodeURIComponent(productId)}/reviews`);
+  return {
+    reviews: Array.isArray(data.reviews) ? data.reviews : [],
+    average: data.average || 0,
+    count: data.count || 0
+  };
+}
+
+export async function postReview(productId, { rating, body }) {
+  const data = await request(`/api/products/${encodeURIComponent(productId)}/reviews`, {
+    method: "POST",
+    body: { rating, body },
+    timeout: 8000
+  });
+  return data.review;
+}
+
+/* coupons */
+
+export async function validateCoupon(code) {
+  return request("/api/coupons/validate", { method: "POST", body: { code }, timeout: 6000 });
+}
+
+/* one order */
+
+export async function fetchOrder(id) {
+  const data = await request(`/api/orders/${encodeURIComponent(id)}`);
+  return data.order;
+}
+
+export async function advanceOrder(id, status) {
+  const data = await request(`/api/orders/${encodeURIComponent(id)}/status`, {
+    method: "POST",
+    body: { status }
+  });
+  return data.order;
+}

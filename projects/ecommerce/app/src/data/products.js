@@ -15,7 +15,7 @@ export const products = [
     rating: 4.6,
     reviews: 214,
     art: "headphones",
-    tone: ["#e8f0fb", "#cfe0f5"],
+    tone: ["#ece7d3", "#d8d6bb"],
     blurb: "Over-ear headphones with 40 hours of battery and active noise cancelling.",
     description:
       "A pair of headphones built for long listening sessions: soft memory-foam cups, a folding headband that survives a bag, and enough battery for a week of commuting on one charge.",
@@ -46,7 +46,7 @@ export const products = [
     rating: 4.5,
     reviews: 341,
     art: "sneaker",
-    tone: ["#e9eef6", "#cfd9e8"],
+    tone: ["#e9e7da", "#cfd6c4"],
     blurb: "Everyday running shoes with a knit upper and a foam midsole.",
     description:
       "Light enough for a 5 km, cushioned enough for a long day on your feet. The knit upper breathes in summer and the outsole has enough grip for wet stone.",
@@ -76,7 +76,7 @@ export const products = [
     rating: 4.4,
     reviews: 138,
     art: "charger",
-    tone: ["#e9f2ec", "#d3e7dc"],
+    tone: ["#e9f2ec", "#cbdcc0"],
     blurb: "A pocket-sized 65W charger with two USB-C ports and one USB-A.",
     description:
       "One charger for the laptop, the phone and the headphones. Gallium nitride keeps it small enough to disappear in a coat pocket, and it splits its 65W across three ports without dropping the laptop.",
@@ -123,7 +123,7 @@ export const products = [
     rating: 4.6,
     reviews: 112,
     art: "dumbbell",
-    tone: ["#eceff4", "#d2d9e3"],
+    tone: ["#ece9de", "#d2d0c2"],
     blurb: "One dumbbell, five weights, from 4 kg to 20 kg in a twist.",
     description:
       "A set of plates in one handle: turn the collar and lift, the rest stays in the cradle. It replaces a rack of five dumbbells in the space of a shoebox.",
@@ -139,7 +139,7 @@ export const products = [
     rating: 4.5,
     reviews: 302,
     art: "powerbank",
-    tone: ["#eef1f8", "#d8def0"],
+    tone: ["#eee7d8", "#ddd0b8"],
     blurb: "Enough for four phone charges, with a small screen showing what is left.",
     description:
       "A 20,000 mAh pack that fits in a jacket pocket. The display shows the exact percentage instead of four guessing lights, and pass-through charging means you can charge it and your phone from one socket.",
@@ -184,7 +184,7 @@ export const products = [
     rating: 4.8,
     reviews: 265,
     art: "skillet",
-    tone: ["#eef0f2", "#d5dae0"],
+    tone: ["#eae7dd", "#d5cfc0"],
     blurb: "Pre-seasoned cast iron that goes from the hob to the oven.",
     description:
       "The pan that outlives the kitchen. Pre-seasoned, ready to use, and better every time you cook with it. Heavy enough to hold heat through a steak, shallow enough to finish it in the oven.",
@@ -199,7 +199,7 @@ export const products = [
     rating: 4.3,
     reviews: 87,
     art: "microphone",
-    tone: ["#f2eef7", "#ded4ee"],
+    tone: ["#f0e6dc", "#e0cdc0"],
     blurb: "A cardioid USB microphone for calls, voice-over and recording.",
     description:
       "Plug it in and record: no interface, no drivers. The cardioid pattern keeps the room out of the take, and the metal body sits on a desk without picking up every keystroke.",

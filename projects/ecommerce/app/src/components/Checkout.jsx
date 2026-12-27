@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { validateCoupon } from "../lib/api.js";
 import ProductArt from "./ProductArt.jsx";
 import { money } from "../lib/format.js";
 
@@ -32,6 +33,7 @@ export default function Checkout({ summary, user, onBack, onPlaceOrder }) {
   const [form, setForm] = useState(emptyForm);
   const [errors, setErrors] = useState({});
   const [placing, setPlacing] = useState(false);
+  const [coupon, setCoupon] = useState({ code: "", applied: null, message: "", busy: false });
 
   const update = (field) => (event) => {
     setForm((current) => ({ ...current, [field]: event.target.value }));
@@ -60,7 +62,7 @@ export default function Checkout({ summary, user, onBack, onPlaceOrder }) {
 
     setPlacing(true);
     // The order goes to the API, which checks it again and works out the money.
-    const result = await onPlaceOrder({ customer: form, payment: form.payment });
+    const result = await onPlaceOrder({ customer: form, payment: form.payment, coupon: coupon.applied ? coupon.applied.code : null });
     if (result && result.ok === false) {
       setPlacing(false);
       if (result.fields) setErrors(result.fields);
@@ -69,6 +71,29 @@ export default function Checkout({ summary, user, onBack, onPlaceOrder }) {
       }
     }
   };
+
+  const applyCoupon = async (event) => {
+    event.preventDefault();
+    const code = coupon.code.trim();
+    if (code === "") {
+      setCoupon((current) => ({ ...current, applied: null, message: "" }));
+      return;
+    }
+    setCoupon((current) => ({ ...current, busy: true, message: "" }));
+    try {
+      const result = await validateCoupon(code);
+      if (result.valid) {
+        setCoupon({ code: result.code, applied: result, message: `${result.percent}% off applied`, busy: false });
+      } else {
+        setCoupon((current) => ({ ...current, applied: null, message: result.message || "That code is not valid.", busy: false }));
+      }
+    } catch {
+      setCoupon((current) => ({ ...current, applied: null, message: "Could not check that code right now.", busy: false }));
+    }
+  };
+
+  const discount = coupon.applied ? Math.round((summary.subtotal * coupon.applied.percent) / 100) : 0;
+  const estimatedTotal = Math.max(0, summary.subtotal - discount) + summary.shipping;
 
   return (
     <section className="checkout">
@@ -185,18 +210,43 @@ export default function Checkout({ summary, user, onBack, onPlaceOrder }) {
             ))}
           </ul>
 
+          <form className="coupon" onSubmit={applyCoupon}>
+            <div className="coupon-row">
+              <input
+                value={coupon.code}
+                onChange={(event) => setCoupon((current) => ({ ...current, code: event.target.value }))}
+                placeholder="Discount code"
+                aria-label="Discount code"
+              />
+              <button type="submit" className="btn btn-ghost btn-sm" disabled={coupon.busy}>
+                {coupon.busy ? "…" : "Apply"}
+              </button>
+            </div>
+            {coupon.message ? (
+              <p className={`coupon-note ${coupon.applied ? "ok" : "bad"}`}>{coupon.message}</p>
+            ) : (
+              <p className="fine-print">Try NILE10 for 10% off. The server checks the code and the total.</p>
+            )}
+          </form>
+
           <dl className="totals">
             <div>
               <dt>Subtotal</dt>
               <dd>{money(summary.subtotal)}</dd>
             </div>
+            {discount > 0 ? (
+              <div className="is-discount">
+                <dt>Discount ({coupon.applied.code})</dt>
+                <dd>−{money(discount)}</dd>
+              </div>
+            ) : null}
             <div>
               <dt>Delivery</dt>
               <dd>{summary.shipping === 0 ? "Free" : money(summary.shipping)}</dd>
             </div>
             <div className="totals-grand">
               <dt>Total</dt>
-              <dd>{money(summary.total)}</dd>
+              <dd>{money(estimatedTotal)}</dd>
             </div>
           </dl>
 
