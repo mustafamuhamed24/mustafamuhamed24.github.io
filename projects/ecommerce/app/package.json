@@ -1,0 +1,20 @@
+{
+  "name": "nile-market-storefront",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Demo e-commerce storefront built with React and Vite for the portfolio of Mustafa Muhamed Khamis.",
+  "scripts": {
+    "dev": "vite",
+    "build": "node scripts/clean.mjs && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "vite": "^5.4.11"
+  }
+}

@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Mustafa Muhamed Khamis – Front-End Developer</title>
-  <meta name="description" content="Mustafa Muhamed Khamis – front-end developer in Alexandria, Egypt. Responsive interfaces in HTML, CSS, JavaScript and React, IPTV applications for Samsung Tizen and LG webOS, and the Hallaha platform.">
+  <title>Mustafa Muhamed Khamis – Full-Stack Developer</title>
+  <meta name="description" content="Mustafa Muhamed Khamis – full-stack developer in Alexandria, Egypt. React interfaces, Cloudflare Workers APIs with D1, IPTV applications for Samsung Tizen and LG webOS, and the Hallaha platform.">
   <meta name="author" content="Mustafa Muhamed Khamis">
   <meta name="theme-color" content="#081a33">
 
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Mustafa Muhamed Khamis – Front-End Developer">
-  <meta property="og:description" content="Front-end developer in Alexandria, Egypt. Responsive interfaces in HTML, CSS, JavaScript and React.">
+  <meta property="og:title" content="Mustafa Muhamed Khamis – Full-Stack Developer">
+  <meta property="og:description" content="Full-stack developer in Alexandria, Egypt. React interfaces over APIs built with JavaScript, Cloudflare Workers and D1.">
   <meta property="og:image" content="assets/img/og.png">
   <meta name="twitter:card" content="summary_large_image">
 
@@ -53,10 +53,10 @@
     <section class="hero" aria-labelledby="hero-title">
       <div class="wrap hero-grid">
         <div>
-          <p class="eyebrow">Front-end development</p>
+          <p class="eyebrow">Full-stack development</p>
           <h1 id="hero-title">Mustafa Muhamed Khamis</h1>
-          <p class="hero-role"><span class="role-chunk">Front-End Developer <span class="sep" aria-hidden="true">·</span></span> <span class="role-chunk">React, JavaScript, HTML &amp; CSS</span></p>
-          <p class="hero-lede">I build interfaces for the web: responsive layouts in HTML, CSS and JavaScript, and React for the parts that need state. A year shipping IPTV apps for Samsung Tizen and LG webOS, freelance work since, and Hallaha, a platform I designed and built on my own.</p>
+          <p class="hero-role"><span class="role-chunk">Full-Stack Developer <span class="sep" aria-hidden="true">·</span></span> <span class="role-chunk">React, JavaScript, Node &amp; Cloudflare Workers</span></p>
+          <p class="hero-lede">I build for the web end to end: React interfaces on the front, JavaScript APIs and databases behind them. A year shipping IPTV apps for Samsung Tizen and LG webOS, freelance work since, and Hallaha, a platform I designed, built and deployed on my own.</p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#projects">View projects</a>
             <a class="btn btn-ghost" href="#contact">Get in touch</a>
@@ -73,7 +73,7 @@
             </div>
             <div>
               <dt>Focus</dt>
-              <dd>Front-end development – HTML, CSS, JavaScript, React</dd>
+              <dd>Full-stack – React, JavaScript, Cloudflare Workers, D1</dd>
             </div>
             <div>
               <dt>Currently</dt>
@@ -98,15 +98,16 @@
 
         <div class="about-grid">
           <div>
-            <p>I'm a front-end developer based in Alexandria, Egypt. I work in HTML, CSS, JavaScript and React, and the part I care about most is the screen people actually use: it should load fast, read clearly, and feel right on a phone as well as on a desktop.</p>
+            <p>I'm a full-stack developer based in Alexandria, Egypt. I work in HTML, CSS, JavaScript and React on the front, and in JavaScript on Cloudflare Workers with D1 behind it: the part I care about most is still the screen people actually use, so it should load fast, read clearly, and feel right on a phone as well as on a desktop.</p>
             <p>I spent a year at MasaTech Solutions building responsive web interfaces and IPTV applications for Samsung Tizen and LG webOS. That work teaches you quickly what "usable" means: ten-foot screens, a remote control, and layouts that have to work without a mouse. Since then I've been taking freelance front-end work.</p>
             <p>Hallaha is my own product, and the clearest picture of how I build. I designed and coded the student side – browsing subjects and units, answering questions, switching language, reading results and explanations – plus the admin dashboard behind it and the deployment. One person, end to end, still shipping to it.</p>
+            <p>I work fast with AI-assisted tools: I describe what I want, then read, test and take responsibility for every line that ships. The storefront in the projects below was built that way, front to back, in an afternoon.</p>
           </div>
 
           <ul class="about-facts">
             <li>
               <strong>Working with</strong>
-              <span>HTML5 &amp; CSS3, JavaScript, React.js</span>
+              <span>HTML5 &amp; CSS3, JavaScript, React.js, Cloudflare Workers, D1</span>
             </li>
             <li>
               <strong>Platforms</strong>
@@ -161,12 +162,13 @@
 
           <li class="job">
             <div>
-              <h3>Front-End Developer (freelance)</h3>
+              <h3>Full-Stack Developer (freelance)</h3>
               <p class="company">Independent</p>
             </div>
             <p class="dates">Ongoing</p>
             <ul>
               <li>Build responsive websites and web application interfaces with React.js and modern front-end tooling.</li>
+              <li>Build the APIs behind them: REST endpoints on Cloudflare Workers with D1, accounts, sessions and server-side validation.</li>
             </ul>
           </li>
         </ol>
@@ -179,7 +181,7 @@
         <div class="section-head">
           <p class="eyebrow">Projects</p>
           <h2 id="projects-title">Things I've built</h2>
-          <p>One product in production, and two front-end demos you can open and click through right here.</p>
+          <p>One product in production, and three demos you can open and click through right here.</p>
         </div>
 
         <div class="projects">
@@ -240,6 +242,25 @@
               </div>
             </div>
           </article>
+
+          <article class="project">
+            <a class="project-thumb" href="projects/ecommerce/" aria-label="Open the Ecommerce Storefront demo">
+              <img src="assets/img/ecommerce.png" alt="Ecommerce Storefront demo showing a product grid with category filters, search and a cart" width="1200" height="750">
+            </a>
+            <div class="project-body">
+              <p class="project-kicker">Full-stack · React + Workers</p>
+              <h3>Ecommerce Storefront</h3>
+              <p class="desc">A storefront in React over a REST API on Cloudflare Workers. Accounts and orders live in D1 with hashed passwords and sessions, and the server checks every order and prices it from its own catalogue, so a client cannot set the total.</p>
+              <ul class="tags">
+                <li>React</li>
+                <li>Workers API</li>
+                <li>D1 &amp; auth</li>
+              </ul>
+              <div class="project-links">
+                <a href="projects/ecommerce/">Open demo</a>
+              </div>
+            </div>
+          </article>
         </div>
       </div>
     </section>
@@ -256,10 +277,10 @@
           <div class="skill-card">
             <h3>Languages &amp; frameworks</h3>
             <ul>
-              <li>HTML5</li>
-              <li>CSS3</li>
-              <li>JavaScript</li>
+              <li>HTML5 &amp; CSS3</li>
+              <li>JavaScript (ES2020+)</li>
               <li>React.js</li>
+              <li>Node.js tooling</li>
             </ul>
           </div>
 
@@ -275,13 +296,13 @@
           </div>
 
           <div class="skill-card">
-            <h3>Platforms &amp; tools</h3>
+            <h3>Back end &amp; platform</h3>
             <ul>
-              <li>IPTV apps for Samsung Tizen and LG webOS</li>
-              <li>Keyboard and remote-control navigation</li>
-              <li>Git and GitHub</li>
-              <li>GitHub Pages</li>
-              <li>Deployment and hosting</li>
+              <li>Cloudflare Workers, REST APIs</li>
+              <li>D1 database, schema and queries</li>
+              <li>Auth: PBKDF2 passwords, sessions</li>
+              <li>CORS and API error handling</li>
+              <li>Vite builds and static deployment</li>
             </ul>
           </div>
         </div>
