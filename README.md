@@ -10,7 +10,7 @@ assets/css/styles.css          site styles
 assets/js/main.js              mobile menu + current year
 assets/fonts/inter-var.woff2   Inter, latin subset (400–700)
 assets/img/                    favicon, social preview, project thumbnails
-assets/Mustafa-Muhamed-Khamis-Front-End-CV.pdf   the front-end CV, linked from the Hero and Contact buttons
+assets/Mustafa-Muhamed-Khamis-Full-Stack-CV.pdf   the full-stack CV, linked from the Hero and Contact buttons
 projects/orders-dashboard/     demo 1: orders console (index.html, styles.css, app.js)
 projects/tv-guide/             demo 2: IPTV-style guide (index.html, styles.css, app.js)
 projects/ecommerce/            demo 3: storefront, built output (index.html, assets/)
@@ -21,7 +21,7 @@ projects/ecommerce/worker/     the Cloudflare Worker API behind demo 3 (D1, auth
 
 The demos are self-contained pages inside `projects/` and are linked from the Projects section. The first two are plain HTML, CSS and JavaScript and run entirely on sample data in their own code. The storefront is React, compiled by Vite into `projects/ecommerce/`, and talks to the Cloudflare Worker API in `projects/ecommerce/worker/` for its catalogue, accounts and orders.
 
-The "Download CV" buttons point at `assets/Mustafa-Muhamed-Khamis-Front-End-CV.pdf`, a front-end version of the CV built to match this site. The original customer-support CV is kept outside this folder and is not served by the site. To swap the file, overwrite it and keep the same name, or update the two `href`s in `index.html`.
+The "Download CV" buttons point at `assets/Mustafa-Muhamed-Khamis-Full-Stack-CV.pdf`, a full-stack version of the CV built to match this site. The original customer-support CV is kept outside this folder and is not served by the site. To swap the file, overwrite it and keep the same name, or update the two `href`s in `index.html`.
 
 ## The storefront demo (React + Vite)
 
