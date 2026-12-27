@@ -74,8 +74,8 @@ export default function Header({
     <>
       <div className="promo">
         <p>
-          Free delivery over <strong>EGP 1,500</strong> · use <strong>NILE10</strong> for 10% off · demo
-          store, no real payments
+          Free delivery over <strong>EGP 1,500</strong> · use <strong>NILE10</strong> for 10% off
+          <span className="promo-extra"> · cash on delivery</span>
         </p>
       </div>
 
@@ -96,7 +96,7 @@ export default function Header({
             </span>
             <span className="brand-text">
               Nile Market
-              <span>Full-stack demo · React + Workers</span>
+              <span>Cairo &amp; Alexandria</span>
             </span>
           </button>
 

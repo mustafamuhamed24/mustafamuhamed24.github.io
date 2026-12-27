@@ -1,53 +1,69 @@
 # Nile Market API
 
-A small REST API for the storefront demo, written as a Cloudflare Worker in plain
-JavaScript (no framework, no dependencies).
+The REST API behind the storefront, written as a Cloudflare Worker in plain JavaScript — no framework, no dependencies — with a Cloudflare D1 database.
+
+Live: <https://nile-market-api.hallaha-app.workers.dev> (`GET /api/health` for a liveness check)
+
+## Routes
 
 ```
-GET  /api/products        the catalogue, categories and the delivery rules
-GET  /api/products/:id    one product
-POST /api/orders          place a demo order
-GET  /api/health          liveness check
+GET  /api/products                 the catalogue, categories and delivery rules
+GET  /api/products/:id             one product
+GET  /api/products/:id/reviews     reviews for a product + average
+POST /api/products/:id/reviews     add a review (signed in)
+POST /api/auth/signup              create an account → session token
+POST /api/auth/login               sign in → session token
+GET  /api/auth/me                  the signed-in user
+POST /api/auth/logout              drop the session
+GET  /api/orders                   the signed-in user's orders
+POST /api/orders                   place an order (signed in)
+GET  /api/orders/:id               one order (signed in, own orders only)
+POST /api/orders/:id/status        advance the order status one step
+POST /api/coupons/validate         check a coupon code
+GET  /api/health                   liveness + database check
 ```
 
-## What the server does
+Request and response bodies for every route are documented in [`../app/README.md`](../app/README.md#api).
 
-`POST /api/orders` takes the cart and the delivery details, checks them, and works
-out the money itself:
+## What the server owns
 
-- prices come from `src/products.js`, not from the request;
-- a line is rejected when the product is unknown, the quantity is not 1–99, or the
-  quantity is above the stock in the catalogue;
-- delivery is free from EGP 1,500, otherwise EGP 60;
-- the subtotal, delivery and total in the response are the numbers the server
-  computed. Anything the client sends as a total is ignored.
+The client sends product ids and quantities; it never sends money. `POST /api/orders` prices every line from `src/products.js`, rejects unknown products, quantities outside 1–99 and quantities above stock, applies the coupon, adds delivery (free from EGP 1,500, otherwise EGP 60) and stores the result against the signed-in user. Any total in the request body is ignored.
 
-A valid request answers `201` with the order: its number (`NM-1234-5678`), the
-priced lines, subtotal, delivery, total, payment method and a delivery estimate.
-Bad input answers `422` with a `fields` object keyed by form field, which the
-storefront shows next to the inputs.
+Errors answer `{ "error": "<code>", "message": "<text>", "fields": { … } }`; `fields` is present on `422` validation failures and is keyed by form field, so the storefront can put each message next to its input.
 
-No order is stored and no payment is taken: this is a demo.
+## Security
+
+- Passwords: PBKDF2-SHA256, 100,000 iterations, 16-byte per-user salt, constant-time comparison.
+- Sessions: 32 random bytes, stored in D1 with a 30-day expiry, sent as `Authorization: Bearer <token>`.
+- Every order and review query is scoped by the session's `user_id`; an id in the request cannot reach another account's data.
+- Order status can only move forward one step (`received → packing → shipped → delivered`).
 
 ## CORS
 
-`Access-Control-Allow-Origin` is returned for:
+`Access-Control-Allow-Origin` is returned for `https://mustafamuhamed24.github.io` and for any `http://localhost:<port>` / `http://127.0.0.1:<port>` origin. Other origins get no CORS header. Preflights answer `204`.
 
-- `https://mustafamuhamed24.github.io`
-- any `http://localhost:<port>` or `http://127.0.0.1:<port>` origin
+## Files
 
-Other origins get no CORS header, so a browser will not read the response.
-`OPTIONS` preflights are answered with `204`.
+```
+src/index.js      router and handlers
+src/products.js   the catalogue — prices, stock, categories, delivery rules
+schema.sql        users, sessions, orders
+migrate-2.sql     reviews, coupons
+seed.sql          the demo account
+wrangler.toml     worker name, D1 binding
+```
 
 ## Run it locally
 
 ```bash
-cd projects/ecommerce/worker
 npm install
+npx wrangler d1 execute nile-market-db --local --file=./schema.sql
+npx wrangler d1 execute nile-market-db --local --file=./seed.sql
+npx wrangler d1 execute nile-market-db --local --file=./migrate-2.sql
 npm run dev        # http://127.0.0.1:8787
 ```
 
-Then point the storefront at it while developing:
+Then point the storefront at it:
 
 ```bash
 cd ../app
@@ -57,14 +73,12 @@ VITE_API_BASE=http://127.0.0.1:8787 npm run dev
 ## Deploy
 
 ```bash
-cd projects/ecommerce/worker
+npx wrangler d1 execute nile-market-db --remote --file=./schema.sql
+npx wrangler d1 execute nile-market-db --remote --file=./seed.sql
+npx wrangler d1 execute nile-market-db --remote --file=./migrate-2.sql
 npx wrangler deploy
 ```
 
-The worker is named `nile-market-api` in `wrangler.toml`. After deploying, check
-that the storefront's `VITE_API_BASE` (see `app/src/lib/api.js`) matches the URL
-Cloudflare prints, and rebuild the storefront.
+`wrangler.toml` names the worker `nile-market-api` and binds the D1 database `nile-market-db`. Keep the same database across deploys — the orders live there.
 
-The catalogue is static for now. When orders need to be stored, bind D1 or KV in
-`wrangler.toml` and write the order there — the commented block at the bottom of
-that file is the starting point.
+Demo account: `demo@nilemarket.test` / `demo1234`. No payment is taken.

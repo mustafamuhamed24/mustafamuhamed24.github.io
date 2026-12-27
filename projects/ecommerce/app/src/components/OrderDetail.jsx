@@ -66,7 +66,7 @@ export default function OrderDetail({ order: initial, onBack, onToast }) {
           <p className="card-cat">Order</p>
           <h2 style={{ margin: "4px 0 6px" }}>{order.number}</h2>
           <p className="order-date">
-            Placed {dateFormat.format(new Date(order.createdAt))} · {order.payment === "cod" ? "cash on delivery" : "card (demo)"}
+            Placed {dateFormat.format(new Date(order.createdAt))} · {order.payment === "cod" ? "cash on delivery" : "card"}
           </p>
         </div>
         <div style={{ display: "flex", gap: 10, alignItems: "center" }}>

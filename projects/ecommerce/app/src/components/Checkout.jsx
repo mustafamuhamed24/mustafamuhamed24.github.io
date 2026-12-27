@@ -103,8 +103,8 @@ export default function Checkout({ summary, user, onBack, onPlaceOrder }) {
 
       <h2>Checkout</h2>
       <p className="lede">
-        Signed in as <strong>{user ? user.email : "—"}</strong>. The order is checked and priced by the
-        API, and kept against your account. No payment is taken.
+        Signed in as <strong>{user ? user.email : "—"}</strong>. Your order is saved to your account and you
+        can follow it under My orders. No payment is taken.
       </p>
 
       <div className="checkout-grid">
@@ -177,7 +177,7 @@ export default function Checkout({ summary, user, onBack, onPlaceOrder }) {
             <label className="radio">
               <input type="radio" name="payment" value="card" checked={form.payment === "card"} onChange={update("payment")} />
               <span>
-                <strong>Card (demo)</strong>
+                <strong>Card</strong>
                 <em>No card details are collected and no charge is made.</em>
               </span>
             </label>

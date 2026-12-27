@@ -288,39 +288,46 @@ export default function App() {
         {apiState === "local" ? (
           <p className="api-note" role="status">
             <span aria-hidden="true">●</span>
-            The live API is not answering, so this page is showing its bundled catalogue. Signing in, reviews and
-            orders need the API.
+            We cannot reach the store right now, so you are seeing a saved catalogue. Signing in, reviews and
+            orders are unavailable until the connection is back.
           </p>
         ) : null}
 
         {view === "store" ? (
           <>
             <section className="hero-band">
-              <p className="eyebrow">Full-stack demo</p>
+              <p className="eyebrow">Everyday essentials</p>
               <h1>Everyday things, chosen well</h1>
               <p>
-                Thirteen products across electronics, home, fashion and fitness, priced in Egyptian pounds and
-                served by a REST API on Cloudflare Workers. Filter the shelf, open a product, save what you like,
-                then sign in and place a real order — the server checks it and prices it.
+                Electronics, home, fashion and fitness, picked for daily use and priced in Egyptian pounds.
+                Order online with cash on delivery, free delivery over EGP 1,500, and 14 days to change your mind.
               </p>
-              <div className="hero-stats">
-                <div>
-                  <strong>{catalogue ? catalogue.length : "—"}</strong>
-                  <span>products</span>
-                </div>
-                <div>
-                  <strong>4</strong>
-                  <span>categories</span>
-                </div>
-                <div>
-                  <strong>10%</strong>
-                  <span>with NILE10</span>
-                </div>
-                <div>
-                  <strong>D1</strong>
-                  <span>accounts &amp; orders</span>
-                </div>
-              </div>
+              <ul className="hero-trust">
+                <li>
+                  <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">
+                    <path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                  Free delivery over EGP 1,500
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">
+                    <path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                  14-day returns
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">
+                    <path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                  Cash on delivery
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">
+                    <path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                  Support 9am–9pm
+                </li>
+              </ul>
             </section>
 
             <Toolbar
@@ -469,10 +476,7 @@ export default function App() {
 
       <footer className="site-footer">
         <div className="shell">
-          <p>
-            Nile Market is a full-stack demo: a React storefront over a Cloudflare Worker API with D1 for accounts,
-            reviews and orders. Products, prices and orders are sample data.
-          </p>
+          <p>Demo store. No real payments are taken.</p>
           <p>
             <a href="../../index.html">Back to the portfolio</a>
           </p>

@@ -12,8 +12,8 @@ export default function Confirmation({ order, onBackToStore, onOrders }) {
 
         <h2>Order placed</h2>
         <p className="confirmation-lede">
-          Thanks{order.customer ? `, ${order.customer.split(" ")[0]}` : ""}. This is a demo order, so nothing was
-          charged and nothing will be delivered.
+          Thanks{order.customer ? `, ${order.customer.split(" ")[0]}` : ""}. Your order is confirmed. This is a
+          demo store, so nothing was charged and nothing will be delivered.
         </p>
 
         <dl className="order-facts">
@@ -31,7 +31,7 @@ export default function Confirmation({ order, onBackToStore, onOrders }) {
           </div>
           <div>
             <dt>Payment</dt>
-            <dd>{order.payment === "cod" ? "Cash on delivery" : "Card (demo)"}</dd>
+            <dd>{order.payment === "cod" ? "Cash on delivery" : "Card"}</dd>
           </div>
           <div>
             <dt>Delivery to</dt>
@@ -44,8 +44,8 @@ export default function Confirmation({ order, onBackToStore, onOrders }) {
 
         <p className="confirmation-note">
           {order.source === "api"
-            ? "The order number and the total came back from the API, which priced it from its own catalogue and stored it in D1."
-            : "The API was unreachable, so this order was put together in the browser and was not stored."}
+            ? "Saved to your account. You can follow it under My orders at any time."
+            : "We could not reach the store, so this order was not saved."}
         </p>
 
         <div className="confirmation-actions">

@@ -10,7 +10,7 @@ export default function Orders({ orders, loading, error, onRetry, onStore, onOpe
       </button>
 
       <h2>My orders</h2>
-      <p className="lede">Orders placed with this account, newest first. They are stored by the API in D1.</p>
+      <p className="lede">Orders placed with this account, newest first.</p>
 
       {loading ? (
         <div className="grid" aria-hidden="true">
@@ -69,7 +69,7 @@ export default function Orders({ orders, loading, error, onRetry, onStore, onOpe
               </ul>
 
               <div className="order-total">
-                <span>{order.payment === "cod" ? "Cash on delivery" : "Card (demo)"}</span>
+                <span>{order.payment === "cod" ? "Cash on delivery" : "Card"}</span>
                 <strong>{money(order.total)}</strong>
               </div>
 
