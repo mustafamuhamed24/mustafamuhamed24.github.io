@@ -219,9 +219,26 @@ img, svg { max-width: 100%; }
 
 .suggestion-name { font-size: 13.5px; font-weight: 500; line-height: 1.25; }
 
+.suggestion > span:not(.suggestion-art):not(.suggestion-price) {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.suggestion-name {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.suggestion-meta { display: block; }
+
 .suggestion-meta { font-size: 11.5px; color: var(--muted); }
 
-.suggestion-price { margin-left: auto; font-family: var(--mono); font-size: 12.5px; }
+.suggestion-price { margin-left: auto; flex: none; white-space: nowrap; font-family: var(--mono); font-size: 12.5px; }
 
 .suggestion-all {
   display: block;
@@ -1735,4 +1752,138 @@ legend {
     gap: 14px 18px;
   }
   .hero-band p { font-size: 14.5px; }
+}
+
+/* ------------------------- compact mobile header ------------------------ */
+
+.search-toggle,
+.search-close,
+.avatar-button { display: none; }
+
+.mobile-nav-user { margin: 0 0 6px; font-size: 12.5px; color: var(--muted); word-break: break-all; }
+
+@media (max-width: 760px) {
+  .topbar-inner { position: relative; gap: 6px; min-height: 60px; }
+  .menu-toggle { flex: none; width: 40px; height: 40px; }
+  .brand { gap: 8px; min-width: 0; flex: 0 1 auto; }
+  .brand-mark { width: 34px; height: 34px; border-radius: 10px; }
+  .brand-text {
+    font-size: 14px;
+    max-width: 104px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .topbar-actions { gap: 2px; margin-left: auto; }
+  .icon-action {
+    padding: 0;
+    width: 40px;
+    height: 40px;
+    justify-content: center;
+    border-radius: 12px;
+  }
+  .icon-action .label { display: none; }
+  .icon-action.is-orders { display: none; }
+  .icon-action.is-wish { display: inline-flex; }
+  .who, .sign-out { display: none; }
+
+  .avatar-button {
+    display: inline-grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--forest);
+    color: #ffd7c9;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .search-toggle {
+    display: inline-grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--line-strong);
+    border-radius: 12px;
+    background: var(--paper);
+    color: var(--forest);
+    cursor: pointer;
+  }
+
+  .header-search { display: none; }
+
+  .topbar.is-searching .header-search {
+    display: flex;
+    align-items: center;
+    position: absolute;
+    inset: 0;
+    max-width: none;
+    padding: 8px 12px;
+    background: var(--paper);
+    z-index: 6;
+  }
+
+  .topbar.is-searching .header-search input { width: 100%; padding-right: 46px; }
+  .topbar.is-searching .header-search > svg { left: 26px; }
+
+  .topbar.is-searching .search-close {
+    display: inline-grid;
+    place-items: center;
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    background: var(--paper);
+    color: var(--forest);
+    cursor: pointer;
+  }
+
+  .cart-button {
+    width: auto;
+    min-width: 44px;
+    height: 44px;
+    padding: 0 10px;
+    gap: 6px;
+    justify-content: center;
+  }
+  .cart-label { display: none; }
+  .cart-button svg { width: 18px; height: 18px; }
+  .cart-button .cart-count {
+    position: static;
+    min-width: 18px;
+    height: 18px;
+    font-size: 11px;
+  }
+
+  .chips { flex-wrap: wrap; overflow: visible; width: 100%; padding-bottom: 0; }
+  .filters-bar { gap: 10px; }
+  .filter-actions { width: 100%; justify-content: space-between; gap: 8px; margin-left: 0; }
+  .sort { min-width: 0; }
+  .sort select { min-width: 0; max-width: 100%; }
+}
+
+@media (max-width: 400px) {
+  .topbar-inner { gap: 2px; }
+  .brand { gap: 5px; }
+  .brand-mark { width: 30px; height: 30px; border-radius: 9px; }
+  .brand-text { font-size: 12.5px; max-width: none; }
+  .icon-action { width: 40px; height: 40px; }
+  .search-toggle { width: 40px; height: 40px; }
+  .avatar-button { width: 32px; height: 32px; font-size: 13px; }
+  .cart-button { height: 40px; padding: 0 8px; gap: 5px; min-width: 40px; }
+  .cart-button svg { width: 17px; height: 17px; }
+}
+
+input[type="search"]::-webkit-search-cancel-button,
+input[type="search"]::-webkit-search-decoration {
+  -webkit-appearance: none;
+  appearance: none;
 }

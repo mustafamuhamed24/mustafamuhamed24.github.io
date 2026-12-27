@@ -21,6 +21,7 @@ export default function Header({
   const [focused, setFocused] = useState(false);
   const [activeIndex, setActiveIndex] = useState(-1);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
   const searchRef = useRef(null);
 
   const matches = useMemo(() => {
@@ -40,6 +41,7 @@ export default function Header({
       if (event.key === "Escape") {
         setFocused(false);
         setMenuOpen(false);
+        setSearchOpen(false);
       }
       if (event.key === "/" && document.activeElement !== searchRef.current) {
         event.preventDefault();
@@ -49,6 +51,10 @@ export default function Header({
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
   }, []);
+
+  useEffect(() => {
+    if (searchOpen) searchRef.current?.focus();
+  }, [searchOpen]);
 
   const pick = (product) => {
     setFocused(false);
@@ -79,7 +85,7 @@ export default function Header({
         </p>
       </div>
 
-      <header className="topbar">
+      <header className={`topbar ${searchOpen ? "is-searching" : ""}`}>
         <div className="shell topbar-inner">
           <button type="button" className="menu-toggle" onClick={() => setMenuOpen(true)} aria-label="Open menu">
             <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
@@ -123,6 +129,18 @@ export default function Header({
               aria-controls="search-suggestions"
             />
 
+            <button
+              type="button"
+              className="search-close"
+              onClick={() => {
+                setSearchOpen(false);
+                setFocused(false);
+              }}
+              aria-label="Close search"
+            >
+              ✕
+            </button>
+
             {open ? (
               <ul className="suggestions" id="search-suggestions" role="listbox">
                 {matches.map((product, index) => (
@@ -154,6 +172,18 @@ export default function Header({
           </div>
 
           <div className="topbar-actions">
+            <button
+              type="button"
+              className="icon-button search-toggle"
+              onClick={() => setSearchOpen(true)}
+              aria-label="Search products"
+            >
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                <circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" strokeWidth="1.8" />
+                <path d="M16 16l4.5 4.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+              </svg>
+            </button>
+
             <button type="button" className="icon-action is-wish" onClick={onWishlist}>
               <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true">
                 <path d="M12 20s-7-4.4-7-9.2A4 4 0 0 1 12 8a4 4 0 0 1 7 2.8C19 15.6 12 20 12 20Z" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" />
@@ -164,18 +194,35 @@ export default function Header({
 
             {user ? (
               <>
-                <button type="button" className="icon-action" onClick={onOrders}>
+                <button type="button" className="icon-action is-orders" onClick={onOrders}>
+                  <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true">
+                    <path d="M6 3.5h12v17l-3-1.8-3 1.8-3-1.8-3 1.8Z" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" />
+                    <path d="M9 8.5h6M9 12.5h6" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
+                  </svg>
                   <span className="label">Orders</span>
                 </button>
                 <span className="who" title={user.email}>
                   {user.name.split(" ")[0]}
                 </span>
-                <button type="button" className="text-link as-button" onClick={onSignOut}>
+                <button type="button" className="text-link as-button sign-out" onClick={onSignOut}>
                   Sign out
+                </button>
+                <button
+                  type="button"
+                  className="avatar-button"
+                  onClick={() => setMenuOpen(true)}
+                  aria-label={`Account menu for ${user.email}`}
+                  title={user.email}
+                >
+                  {user.name.trim().charAt(0).toUpperCase()}
                 </button>
               </>
             ) : (
-              <button type="button" className="icon-action" onClick={onSignIn}>
+              <button type="button" className="icon-action" onClick={onSignIn} aria-label="Sign in">
+                <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true">
+                  <circle cx="12" cy="8.5" r="3.5" fill="none" stroke="currentColor" strokeWidth="1.7" />
+                  <path d="M5 20a7 7 0 0 1 14 0" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
+                </svg>
                 <span className="label">Sign in</span>
               </button>
             )}
@@ -186,7 +233,7 @@ export default function Header({
                 <circle cx="10" cy="19.5" r="1.4" fill="currentColor" />
                 <circle cx="17" cy="19.5" r="1.4" fill="currentColor" />
               </svg>
-              Cart
+              <span className="cart-label">Cart</span>
               <span className="cart-count" aria-live="polite">{cartCount}</span>
             </button>
           </div>
@@ -202,6 +249,7 @@ export default function Header({
               ✕
             </button>
           </div>
+          {user ? <p className="mobile-nav-user">{user.email}</p> : null}
           <button type="button" className="nav-item" onClick={() => { setMenuOpen(false); onHome(); }}>
             Store
           </button>
