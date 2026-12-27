@@ -1472,6 +1472,9 @@ legend {
 
 /* ------------------------------- toast --------------------------------- */
 
+/* the cart drawer already shows what changed, so keep its footer clear of toasts */
+.drawer.is-open ~ .toast-stack { display: none; }
+
 .toast-stack {
   position: fixed;
   left: 50%;
