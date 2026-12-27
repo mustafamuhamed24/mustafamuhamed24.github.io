@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Orders Dashboard — demo by Mustafa Muhamed Khamis</title>
+  <meta name="description" content="A small orders console demo: totals computed live, search, filters, and an order panel with items and fulfilment actions.">
+  <meta name="theme-color" content="#081a33">
+  <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <a class="back-link" href="../../index.html">← Back to portfolio</a>
+      <h1>Orders Dashboard</h1>
+      <p class="topbar-note" style="margin:0">Demo · sample data</p>
+    </div>
+  </div>
+
+  <main class="page">
+    <section class="stats" aria-label="Order statistics">
+      <div class="stat">
+        <p class="stat-label">New</p>
+        <p class="stat-value" id="stat-new">0</p>
+        <p class="stat-sub">not packed yet</p>
+      </div>
+      <div class="stat">
+        <p class="stat-label">Packing</p>
+        <p class="stat-value" id="stat-packing">0</p>
+        <p class="stat-sub">in the warehouse</p>
+      </div>
+      <div class="stat">
+        <p class="stat-label">Shipped</p>
+        <p class="stat-value" id="stat-shipped">0</p>
+        <p class="stat-sub">on the way</p>
+      </div>
+      <div class="stat">
+        <p class="stat-label">Revenue</p>
+        <p class="stat-value" id="stat-revenue">—</p>
+        <p class="stat-sub">all orders below</p>
+      </div>
+      <div class="stat">
+        <p class="stat-label">Avg. order</p>
+        <p class="stat-value" id="stat-avg">—</p>
+        <p class="stat-sub">per order</p>
+      </div>
+    </section>
+
+    <section class="panel" aria-label="Orders">
+      <div class="toolbar">
+        <div class="search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M16.5 16.5L21 21"></path></svg>
+          <input type="search" id="search" placeholder="Search order, customer or item" aria-label="Search orders">
+        </div>
+
+        <div class="select-wrap">
+          <label for="channel" style="position:absolute;left:-9999px">Channel</label>
+          <select id="channel">
+            <option value="all">All channels</option>
+            <option value="Web">Web</option>
+            <option value="App">App</option>
+            <option value="Store">Store</option>
+          </select>
+        </div>
+
+        <div class="select-wrap">
+          <label for="sort" style="position:absolute;left:-9999px">Sort</label>
+          <select id="sort">
+            <option value="newest">Newest first</option>
+            <option value="value">Highest value</option>
+            <option value="status">Furthest along</option>
+          </select>
+        </div>
+
+        <div class="chips" role="group" aria-label="Filter by status">
+          <button class="chip" type="button" data-status="all" aria-pressed="true">All <span class="count" id="count-all"></span></button>
+          <button class="chip" type="button" data-status="new" aria-pressed="false">New <span class="count" id="count-new"></span></button>
+          <button class="chip" type="button" data-status="packing" aria-pressed="false">Packing <span class="count" id="count-packing"></span></button>
+          <button class="chip" type="button" data-status="shipped" aria-pressed="false">Shipped <span class="count" id="count-shipped"></span></button>
+          <button class="chip" type="button" data-status="delivered" aria-pressed="false">Delivered <span class="count" id="count-delivered"></span></button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption style="position:absolute;left:-9999px">Orders</caption>
+          <thead>
+            <tr>
+              <th scope="col">Order</th>
+              <th scope="col">Customer</th>
+              <th scope="col">Items</th>
+              <th scope="col">Channel</th>
+              <th scope="col">Total</th>
+              <th scope="col">Status</th>
+              <th scope="col">Placed</th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <p class="empty" id="empty" hidden>No orders match this filter.</p>
+    </section>
+
+    <p class="demo-note">Sample data for demonstration. Every action here changes this page only.</p>
+  </main>
+
+  <div class="drawer-backdrop" id="backdrop" hidden></div>
+
+  <aside class="drawer" id="drawer" aria-labelledby="drawer-title" aria-hidden="true">
+    <div class="drawer-head">
+      <div>
+        <h2 id="drawer-title">Order</h2>
+        <p id="drawer-sub"></p>
+      </div>
+      <button class="icon-btn" type="button" id="drawer-close" aria-label="Close order">×</button>
+    </div>
+
+    <div class="drawer-body">
+      <dl class="meta-grid" id="drawer-meta"></dl>
+      <ul class="items" id="drawer-items"></ul>
+      <p class="order-total" id="drawer-total"></p>
+    </div>
+
+    <div class="drawer-foot" id="drawer-actions"></div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TV Guide – demo by Mustafa Muhamed Khamis</title>
+  <meta name="description" content="An IPTV-style channel guide demo with a programme timeline, a live now marker and keyboard navigation built for a TV remote.">
+  <meta name="theme-color" content="#081a33">
+  <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="back-link" href="../../index.html">← Back to portfolio</a>
+      <h1>TV Guide</h1>
+      <p class="clock" id="clock">--:--</p>
+    </div>
+  </header>
+
+  <main class="app">
+    <div class="toolbar">
+      <div class="cats" id="cats" role="tablist" aria-label="Channel categories"></div>
+
+      <div class="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M16.5 16.5L21 21"></path></svg>
+        <input type="search" id="search" placeholder="Find a channel or programme" aria-label="Find a channel or programme">
+      </div>
+    </div>
+
+    <div class="guide" id="guide">
+      <div class="guide-channels" id="guide-channels" aria-hidden="true"></div>
+      <div class="guide-scroll" id="guide-scroll">
+        <div class="ruler" id="ruler"></div>
+        <div class="rows" id="rows"></div>
+        <div class="now-line" id="now-line"><span class="now-label">Now</span></div>
+      </div>
+    </div>
+
+    <section class="detail" id="detail" aria-live="polite" hidden>
+      <div>
+        <p class="detail-meta" id="detail-meta"></p>
+        <h2 id="detail-title"></h2>
+        <p class="detail-desc" id="detail-desc"></p>
+      </div>
+      <button class="btn" type="button" id="detail-remind">Set reminder</button>
+    </section>
+
+    <p class="hint">Click any programme, or use the arrow keys and Enter like a TV remote.</p>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
