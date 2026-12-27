@@ -1,11 +1,12 @@
 # Mustafa Muhamed Khamis — portfolio
 
-A one-page front-end portfolio in plain HTML, CSS and JavaScript, plus six projects: two product builds, three demos and a storefront. No build step for the site itself: the Inter font is served from this folder, so it works on GitHub Pages exactly as it is. The storefront demo is the one exception: it is written in React, compiled with Vite, and its built output is committed so the site still deploys as plain files.
+A one-page front-end portfolio in plain HTML, CSS and JavaScript, plus seven projects: three product builds, three demos and a storefront. No build step for the site itself: the Inter font is served from this folder, so it works on GitHub Pages exactly as it is. The storefront demo is the one exception: it is written in React, compiled with Vite, and its built output is committed so the site still deploys as plain files.
 
 - Live site: <https://mustafamuhamed24.github.io/>
 - Storefront: <https://mustafamuhamed24.github.io/projects/ecommerce/>
 - Meridian (revenue workspace): <https://mustafamuhamed24.github.io/projects/saas-dashboard/>
 - Markaz Haraka (Arabic booking): <https://mustafamuhamed24.github.io/projects/booking/>
+- Daftar (cashier and stock): <https://mustafamuhamed24.github.io/projects/invoices/>
 - CV: `assets/Mustafa-Muhamed-Khamis-Full-Stack-CV.pdf`
 
 ## Structure
@@ -26,8 +27,11 @@ projects/saas-dashboard/         Meridian revenue workspace, built output (index
 projects/saas-dashboard/app/     React + Vite source for Meridian
 projects/booking/                Markaz Haraka booking system, built output (index.html, assets/)
 projects/booking/app/            React + Vite source for Markaz Haraka
+projects/invoices/               Daftar cashier app, built output (index.html, assets/)
+projects/invoices/app/           React + Vite source for Daftar
 projects/case-meridian.html      case study for Meridian
 projects/case-booking.html       case study for Markaz Haraka
+projects/case-invoices.html      case study for Daftar
 .nojekyll                        keep GitHub Pages from running Jekyll
 ```
 
@@ -114,3 +118,14 @@ a calendar file, and a front-desk dashboard with today's numbers, tabs, search a
 - React 18 + Vite, plain CSS, Cairo self-hosted.
 - Arabic weekday and month names, Latin phone numbers isolated so they keep their direction.
 - Dashboard sign-in: `reception@haraka.clinic` / `haraka2026`.
+
+## Daftar (cashier and stock app)
+
+A till for a small shop: search an item by name or barcode, build the invoice with quantity steppers, a
+discount and cash / card / wallet, then print the receipt or save it as a PDF. Saving an invoice drops the
+stock of every line, the catalogue screen adds, edits and restocks items, and the daily report shows sales,
+invoice count, average basket, estimated profit, a seven-day chart, the payment split and the best sellers.
+
+- React 18 + Vite, plain CSS, Cairo self-hosted, print stylesheet for the receipt.
+- Arabic right to left from the start; barcodes and phone numbers isolated so digits keep their direction.
+- Owner sign-in: `saber@elnour.market` / `elnour2026`.
