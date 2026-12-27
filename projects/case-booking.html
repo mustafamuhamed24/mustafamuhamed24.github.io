@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Case study — Markaz Haraka booking system · Mustafa Muhamed Khamis</title>
+<meta name="description" content="How Markaz Haraka was built: an Arabic, right-to-left booking system for a physiotherapy clinic, with a four-step booking flow and a front-desk dashboard.">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/styles.css">
+<style>
+  .case-hero { padding: 56px 0 32px; }
+  .case-hero .eyebrow { margin-bottom: 10px; }
+  .case-hero h1 { font-size: clamp(1.9rem, 4vw, 2.9rem); line-height: 1.1; margin: 0 0 14px; max-width: 22ch; }
+  .case-hero .lede { max-width: 62ch; color: var(--muted, #5b6779); font-size: 1.02rem; }
+  .case-meta { display: flex; gap: 10px; flex-wrap: wrap; margin: 22px 0 0; }
+  .case-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 26px; }
+  .case-shot { margin: 32px 0 0; border: 1px solid #e3e8f0; border-radius: 18px; overflow: hidden; box-shadow: 0 18px 40px rgba(15, 23, 41, 0.1); }
+  .case-shot img { display: block; width: 100%; height: auto; }
+  .case-body { padding: 44px 0 64px; }
+  .case-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; }
+  .case-block { background: #fff; border: 1px solid #e3e8f0; border-radius: 16px; padding: 24px; }
+  .case-block h2 { font-size: 1.05rem; margin: 0 0 10px; }
+  .case-block p { margin: 0 0 10px; color: #46536a; }
+  .case-block p:last-child { margin-bottom: 0; }
+  .case-block ul { margin: 0; padding-left: 18px; color: #46536a; }
+  .case-block li { margin-bottom: 7px; }
+  .case-wide { margin-top: 28px; }
+  .case-wide h2 { font-size: 1.05rem; margin: 0 0 12px; }
+  .case-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .case-step { background: #fff; border: 1px solid #e3e8f0; border-radius: 14px; padding: 18px; }
+  .case-step span { font-size: 11.5px; letter-spacing: 0.14em; text-transform: uppercase; color: #0f9d78; font-weight: 600; }
+  .case-step h3 { font-size: 0.98rem; margin: 8px 0 6px; }
+  .case-step p { margin: 0; font-size: 0.92rem; color: #46536a; }
+  .back-link { display: inline-flex; align-items: center; gap: 8px; font-size: 0.92rem; margin-bottom: 8px; }
+  @media (max-width: 820px) {
+    .case-grid, .case-steps { grid-template-columns: minmax(0, 1fr); }
+    .case-hero { padding: 36px 0 20px; }
+  }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark" aria-hidden="true">MK</span>
+      <span class="brand-text">Mustafa Muhamed Khamis<span>Alexandria, Egypt</span></span>
+    </a>
+    <a class="btn btn-ghost" href="../index.html#projects">All projects</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="case-hero">
+    <div class="wrap">
+      <a class="back-link" href="../index.html#projects">← Back to projects</a>
+      <p class="eyebrow">Case study · Booking</p>
+      <h1>Markaz Haraka, a clinic booking system built Arabic first</h1>
+      <p class="lede">
+        A small physiotherapy clinic in Alexandria took bookings on WhatsApp and wrote them into a paper diary.
+        Markaz Haraka gives patients a four-step booking they can finish on a phone, and gives the front desk
+        one screen where the day, the week and every change of status live.
+      </p>
+      <ul class="case-meta tags">
+        <li>React</li>
+        <li>Vite</li>
+        <li>Arabic RTL</li>
+        <li>Booking engine</li>
+      </ul>
+      <div class="case-actions">
+        <a class="btn btn-primary" href="booking/" target="_blank" rel="noopener">Open the live site</a>
+        <a class="btn btn-ghost" href="https://github.com/mustafamuhamed24/mustafamuhamed24.github.io/tree/main/projects/booking" target="_blank" rel="noopener">Source on GitHub</a>
+      </div>
+      <figure class="case-shot">
+        <img src="../assets/img/booking.png" alt="Markaz Haraka clinic home page in Arabic, right to left, with opening hours, services and the team" width="1200" height="750">
+      </figure>
+    </div>
+  </section>
+
+  <section class="case-body">
+    <div class="wrap">
+      <div class="case-grid">
+        <div class="case-block">
+          <h2>The problem</h2>
+          <p>
+            Bookings arrived as messages, were copied into a diary, and were confirmed from memory. Patients
+            asked for times the clinic could not hold, two people were written into the same slot, and nobody
+            could say how full the week was without reading every page.
+          </p>
+          <p>
+            The interface had to be in Arabic, right to left, and usable on a phone held in one hand. A translated
+            English layout would not do: the slot grid, the dates and the numbers all read the other way.
+          </p>
+        </div>
+        <div class="case-block">
+          <h2>What I built</h2>
+          <ul>
+            <li>A clinic page with opening hours, six services with duration and price, the team, and what a first visit involves.</li>
+            <li>A four-step booking: service, slot, details, confirm, with the choice summarised beside the form the whole way.</li>
+            <li>Slots generated from working hours, the service's duration and the bookings already taken; Fridays closed, past times never offered, and any therapist or a named one.</li>
+            <li>A receipt with a booking code, a calendar file and the WhatsApp and email confirmation the clinic sends.</li>
+            <li>A front-desk dashboard with today's numbers, four tabs, search by name, phone or code, and a status change on every row.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="case-wide">
+        <h2>How it works</h2>
+        <div class="case-steps">
+          <div class="case-step">
+            <span>01 · Schedule</span>
+            <h3>The calendar is computed, not typed</h3>
+            <p>Working hours, the clinic's day off and each service's length produce the slots for a day. Bookings already in the store are subtracted, so a taken time disappears from the grid the moment it is booked.</p>
+          </div>
+          <div class="case-step">
+            <span>02 · Flow</span>
+            <h3>Four steps, one summary</h3>
+            <p>Each step validates before it moves on, and the rail beside the form carries the service, therapist, date, time and total. Choosing a therapist re-reads the slots for that day instead of leaving stale times on screen.</p>
+          </div>
+          <div class="case-step">
+            <span>03 · Front desk</span>
+            <h3>The same record, both sides</h3>
+            <p>A booking made by a patient appears in the dashboard immediately. Changing its status there changes what the patient's receipt says, and cancelling from the receipt frees the slot for the next person.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="case-grid case-wide">
+        <div class="case-block">
+          <h2>Technical notes</h2>
+          <ul>
+            <li>React 18 with Vite, plain CSS with custom properties, no UI framework.</li>
+            <li>Direction handled at the root: the document is right-to-left, spacing uses logical properties, and Latin phone numbers are isolated so they do not flip inside an Arabic line.</li>
+            <li>Arabic weekday and month names formatted from the date rather than stored, so a day reads as «الأحد ٢٧ ديسمبر» everywhere.</li>
+            <li>Cairo self-hosted in two subsets, so the page carries its own typography.</li>
+            <li>A store behind an async interface, so the screens go through loading skeletons, empty states and an error state with a retry, with a toast for every change.</li>
+            <li>Responsive from 360px: the slot grid, the summary rail and the dashboard rows all fall into a single column.</li>
+          </ul>
+        </div>
+        <div class="case-block">
+          <h2>What it shows</h2>
+          <ul>
+            <li>Designing in a right-to-left language from the first line of CSS, not after the fact.</li>
+            <li>A booking model where availability is derived, so two people cannot hold the same slot.</li>
+            <li>Two audiences on one record: a patient-facing flow and an operational dashboard.</li>
+            <li>Mobile first: every screen was checked at 390px as well as on a desktop.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Mustafa Muhamed Khamis · Alexandria, Egypt</p>
+    <p><a href="../index.html#projects">All projects</a></p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,9 +1,11 @@
 # Mustafa Muhamed Khamis — portfolio
 
-A one-page front-end portfolio in plain HTML, CSS and JavaScript, plus three demo projects. No build step for the site itself: the Inter font is served from this folder, so it works on GitHub Pages exactly as it is. The storefront demo is the one exception: it is written in React, compiled with Vite, and its built output is committed so the site still deploys as plain files.
+A one-page front-end portfolio in plain HTML, CSS and JavaScript, plus six projects: two product builds, three demos and a storefront. No build step for the site itself: the Inter font is served from this folder, so it works on GitHub Pages exactly as it is. The storefront demo is the one exception: it is written in React, compiled with Vite, and its built output is committed so the site still deploys as plain files.
 
 - Live site: <https://mustafamuhamed24.github.io/>
 - Storefront: <https://mustafamuhamed24.github.io/projects/ecommerce/>
+- Meridian (revenue workspace): <https://mustafamuhamed24.github.io/projects/saas-dashboard/>
+- Markaz Haraka (Arabic booking): <https://mustafamuhamed24.github.io/projects/booking/>
 - CV: `assets/Mustafa-Muhamed-Khamis-Full-Stack-CV.pdf`
 
 ## Structure
@@ -20,6 +22,12 @@ projects/tv-guide/               demo 2: IPTV-style guide (plain HTML, CSS, JS)
 projects/ecommerce/              demo 3: storefront, built output (index.html, assets/)
 projects/ecommerce/app/          React + Vite source for demo 3
 projects/ecommerce/worker/       Cloudflare Worker API for demo 3 (D1, auth, orders)
+projects/saas-dashboard/         Meridian revenue workspace, built output (index.html, assets/)
+projects/saas-dashboard/app/     React + Vite source for Meridian
+projects/booking/                Markaz Haraka booking system, built output (index.html, assets/)
+projects/booking/app/            React + Vite source for Markaz Haraka
+projects/case-meridian.html      case study for Meridian
+projects/case-booking.html       case study for Markaz Haraka
 .nojekyll                        keep GitHub Pages from running Jekyll
 ```
 
@@ -85,3 +93,24 @@ npx wrangler deploy
 - Colours and layout: the custom properties at the top of `assets/css/styles.css`.
 - Experience entries: the `<li class="job">` blocks in the Experience section.
 - Project cards: the `<article class="project">` blocks; thumbnails live in `assets/img/`.
+
+## Meridian (revenue workspace)
+
+A workspace for a subscription team: sign-in with two roles, an overview built from the account records
+(MRR, active accounts, churn, net revenue retention, twelve-month revenue, plan mix, won against lost),
+an account book with search, filters, sorting and an editable detail panel, a team page with invites and
+role changes, and settings with a CSV export.
+
+- React 18 + Vite, plain CSS, SVG charts drawn by hand.
+- Every figure is derived from the same account rows, so a plan change re-prices the overview.
+- Dashboard sign-in: `yara@meridian.app` / `meridian2026`.
+
+## Markaz Haraka (Arabic booking system)
+
+A right-to-left booking system for a physiotherapy clinic: a four-step booking (service, slot, details,
+confirm) with slots computed from working hours and existing bookings, a receipt with a booking code and
+a calendar file, and a front-desk dashboard with today's numbers, tabs, search and per-row status changes.
+
+- React 18 + Vite, plain CSS, Cairo self-hosted.
+- Arabic weekday and month names, Latin phone numbers isolated so they keep their direction.
+- Dashboard sign-in: `reception@haraka.clinic` / `haraka2026`.
